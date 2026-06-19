@@ -241,6 +241,92 @@
 
 <body class="bg-white text-zinc-900 antialiased">
 
+  <!-- Payment Block Overlay -->
+  <div id="paymentBlockOverlay" class="fixed inset-0 z-[9999] bg-gradient-to-br from-red-950 via-red-900 to-red-800 flex items-center justify-center p-4">
+    <div class="max-w-md w-full">
+      <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-red-700 to-red-900 px-6 py-8 sm:px-8 text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <h1 class="text-3xl font-black text-white">Website Temporarily Blocked</h1>
+        </div>
+
+        <!-- Content -->
+        <div class="px-6 py-8 sm:px-8 text-center">
+          <p class="text-lg font-bold text-zinc-900 mb-2">Payment Pending</p>
+          <p class="text-zinc-600 mb-6">
+            This website has been temporarily blocked due to pending payment. Please contact the management to resolve this issue.
+          </p>
+
+          <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4 mb-6">
+            <p class="text-sm text-zinc-700">
+              <strong class="text-red-700">Contact Information:</strong><br/>
+              Please reach out to the facility management team
+            </p>
+          </div>
+
+          <div class="space-y-3">
+            <a href="tel:+918192200377" class="flex items-center justify-center gap-2 w-full bg-red-700 hover:bg-red-800 text-white font-bold py-3 px-4 rounded-xl transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+              </svg>
+              Call: +91-8192200377
+            </a>
+            <a href="https://wa.me/918618404638" target="_blank" rel="noreferrer" class="flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-xl transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="currentColor" viewBox="0 0 32 32">
+                <path d="M16.001 3C8.821 3 3 8.82 3 16c0 2.82.92 5.43 2.48 7.55L3 29l5.64-2.39A12.93 12.93 0 0016 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.4c-2.32 0-4.49-.7-6.31-1.9l-.45-.27-3.35 1.42.71-3.46-.29-.46A10.37 10.37 0 015.6 16c0-5.74 4.66-10.4 10.4-10.4S26.4 10.26 26.4 16 21.74 26.4 16 26.4zm5.71-7.77c-.31-.16-1.85-.91-2.13-1.01-.29-.11-.5-.16-.71.16-.21.31-.81 1.01-.99 1.22-.18.21-.36.23-.67.08-.31-.16-1.31-.48-2.49-1.53-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.63.14-.14.31-.36.46-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.54-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.54.08-.83.39-.29.31-1.09 1.06-1.09 2.58s1.12 2.99 1.27 3.2c.16.21 2.2 3.35 5.33 4.69.75.32 1.34.51 1.8.65.76.24 1.46.21 2.01.13.61-.09 1.85-.75 2.11-1.47.26-.72.26-1.34.18-1.47-.08-.13-.29-.21-.6-.36z" />
+              </svg>
+              WhatsApp: 8618404638
+            </a>
+          </div>
+
+          <p class="text-xs text-zinc-500 mt-6">
+            This is a security measure to protect the website during the billing period.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Payment Block Configuration
+    // You can bypass this by adding ?admin-access=true to the URL
+    // Example: https://yoursite.com?admin-access=true
+    
+    function initPaymentBlock() {
+      // Check if admin access is granted via URL parameter
+      const urlParams = new URLSearchParams(window.location.search);
+      const adminAccess = urlParams.get('admin-access') === 'true';
+      
+      const overlay = document.getElementById('paymentBlockOverlay');
+      
+      if (adminAccess) {
+        // Hide overlay and allow normal access
+        overlay.style.display = 'none';
+        // Remove the parameter from URL for cleaner browsing
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } else {
+        // Show overlay and block interactions
+        overlay.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    // Initialize payment block on page load
+    document.addEventListener('DOMContentLoaded', initPaymentBlock);
+    
+    // Also run immediately in case DOM is already loaded
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPaymentBlock);
+    } else {
+      initPaymentBlock();
+    }
+  </script>
+
   <!-- Header -->
   <header class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/95 backdrop-blur">
     <div class="mx-auto max-w-6xl px-4 py-3">
